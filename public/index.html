@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>POS System</title>
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M8 10h16l-2 9H10zM12 24h.01M20 24h.01' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Login -->
+  <div id="login-screen" class="login-screen hidden">
+    <form id="login-form" class="login-card" autocomplete="on">
+      <div class="login-logo">
+        <svg width="34" height="34" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0f766e"/><path d="M8 10h16l-2 9H10zM12 24h.01M20 24h.01" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        <div>
+          <h1>Point of Sale</h1>
+          <p>Sign in to start your shift</p>
+        </div>
+      </div>
+      <label>Username
+        <input id="login-username" name="username" autocomplete="username" required autofocus />
+      </label>
+      <label>Password
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+      </label>
+      <div id="login-error" class="form-error"></div>
+      <button class="btn primary lg" type="submit">Sign in</button>
+      <p class="login-hint">First time? Default logins: <b>admin / admin123</b>, <b>manager / manager123</b>, <b>cashier / cashier123</b>. Change them in Settings.</p>
+    </form>
+  </div>
+
+  <!-- App -->
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0f766e"/><path d="M8 10h16l-2 9H10zM12 24h.01M20 24h.01" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        <span id="store-name">POS</span>
+      </div>
+      <nav id="nav" class="nav"></nav>
+      <div class="userbox">
+        <span id="clock" class="clock"></span>
+        <button id="theme-btn" class="btn sm ghost" title="Switch light / dark">🌙</button>
+        <span id="user-label" class="user-label"></span>
+        <button id="logout-btn" class="btn sm">Sign out</button>
+      </div>
+    </header>
+    <main id="view" class="view"></main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+
+  <script src="app.js?v=5"></script>
+</body>
+</html>
